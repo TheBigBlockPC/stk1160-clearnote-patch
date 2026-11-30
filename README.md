@@ -6,6 +6,10 @@ The ClearNote uses an STK1160-compatible USB register interface and a Philips SA
 
 This modification reuses the existing Linux video capture implementation and the existing `saa7115` decoder module. No proprietary Windows driver is required at runtime.
 
+## how it's created
+
+This patch to the driver is created using AI (codex and ChatGPT) with the [REA](https://github.com/morluto/rea) to reverse engeneer the old software and modify the linux driver to work properly.
+
 ## Compatibility
 
 | Property | Value |
