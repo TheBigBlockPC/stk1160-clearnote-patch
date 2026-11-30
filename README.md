@@ -22,8 +22,8 @@ This modification reuses the existing Linux video capture implementation and the
 | Linux capture interface | V4L2 |
 | Kernel module | `stk1160` |
 | Decoder module | `saa7115` |
-| Tested kernel | Ubuntu `7.0.0-44-generic` |
-| Tested architecture | `x86_64` |
+| Tested kernel | Ubuntu `7.0.0-44-generic` Raspberry PI OS |
+| Tested architecture | `x86_64` `ARM64`|
 
 Working video capture on the above configuration was reported by the project tester. Other kernels, architectures and ClearNote hardware revisions have not been verified. In particular, compatibility with Raspberry Pi OS is not established by this test.
 
@@ -48,6 +48,11 @@ ls -l /lib/modules/$(uname -r)/build
 ```
 
 Use a compiler compatible with the one used to build the running kernel. The source in this repository is based on the Ubuntu kernel driver used for the tested configuration; other kernel versions may require source adjustments.
+
+### 1.1 Optional (for weak hardware like raspberryy pi)
+```
+sed -i 's/^#define STK1160_NUM_PACKETS .*/#define STK1160_NUM_PACKETS 32/' stk1160.h
+```
 
 ### 2. Compile the kernel module
 
